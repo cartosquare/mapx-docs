@@ -1,25 +1,45 @@
 ---
 title: "Using the MapX Agent AI Chat Interface for Spatial Analysis"
 sidebarTitle: "AI Chat"
-description: "MapX Agent's AI chat lets you run buffer zones, spatial joins, heatmaps, and site scoring in plain English. Learn how to write effective spatial prompts."
+description: "Ask for map data, compare neighborhoods in parallel, and queue follow-up questions while your current task runs."
 ---
 
-The AI chat interface is the primary way you interact with MapX Agent. Rather than navigating menus or writing code, you simply describe what you want to see — the same way you'd ask a knowledgeable colleague. Type a question, get a map. It's spatial analysis without the learning curve.
+Use chat to find data, change the map, or investigate a question about a layer. Type `/` to select an existing project resource. Include the area, distance, or units that matter to your question.
 
-## How It Works
+## Open a download as it arrives
 
-When you submit a prompt, MapX Agent parses your intent and identifies the most appropriate spatial operation — whether that's a buffer analysis, a heatmap, a spatial join, or a filtered view. It then resolves which columns in your uploaded data correspond to locations, values, or categories, executes the operation on your dataset, and renders the result as an interactive map layer in seconds.
+Ask “Find park boundaries, school locations, and neighborhood boundaries in Central Jakarta.” The download card tracks each dataset. Choose **Open layer** as soon as a layer is ready, even while the other downloads are running. Expand the card to see the source, counts, and any reported reason a dataset failed or was skipped. For a downloaded PDF or DOCX, choose **Open file** to preview it.
 
-You don't need to specify the operation by name. MapX Agent infers it from context. Saying *"show me customers near transit stops"* is enough to trigger a proximity/buffer analysis automatically.
+![Example download with parks ready to open, schools downloading, and neighborhood boundaries waiting](/images/concepts/chat/download-progress.jpg)
+
+*Example from Central Jakarta. Basemap © OpenStreetMap contributors · OpenFreeMap.*
+
+You can reopen the card after refreshing the conversation. To compare policies in the documents you collected, see [Review project documents](/en/concepts/files#review-project-documents).
+
+## Compare independent questions
+
+With the three layers in your project, try this question:
+
+> Rank neighborhoods by the share of land covered by parks and, separately, by schools per square kilometer. Which neighborhoods fall in the bottom third on both lists?
+
+MapX Agent can investigate up to three independent, multi-step questions at once. Downloads and document reviews share those slots. Additional analyses stay with the same question and start as slots become available. The chat shows each task’s progress and brings the findings together once all tasks have finished. If a task fails, the reply identifies the gap. A simple lookup, such as the number of parks on one layer, gets a direct answer.
+
+![Illustrative rankings for six fictional neighborhoods. The two completed tasks identify Eastbank as the only neighborhood in the bottom third on both measures.](/images/concepts/chat/neighborhood-comparison.png)
+
+## Add to the current task or queue a new one
+
+| What you want to do | How to send it |
+|---|---|
+| Change the current task, such as limiting the park search to one district | When the input hint says you can add to this task, type the change and press **Enter**. |
+| Start a new task after this one, such as making a chart | Choose **Queue message**. When the hint says messages can only be queued, **Enter** also queues your message. |
+
+In **Message queue**, use the arrows to change which request runs next. You can edit or remove a waiting request. The queue belongs to the project and is restored when you reopen it. If it pauses, read the reason above the list. For example, answer an open question or review a plan, then choose **Resume queue**.
+
+![A chart request and a map request waiting in the message queue, with arrows to change their order](/images/concepts/chat/message-queue.png)
 
 ## Plan mode
 
-By default the chat plans before it acts: MapX Agent researches read-only, writes a plan for you to approve, and only then changes your project. The approval happens on a decision card in the conversation, which is also where you send a revision or abandon the plan.
-
-- Keep it **on** for analysis you will act on — anything with thresholds, budgets, or a deliverable someone else will read.
-- Turn it **off** for quick, reversible work such as restyling a layer or looking something up.
-
-See [Plan mode](/en/concepts/plan-mode) for the full lifecycle, and [Workflows and plans](/en/concepts/workflows) for turning an approved plan into a reusable workflow.
+Turn on **Plan Mode** in the chat input when you want to review the proposed work before it changes your project. During planning, MapX Agent can read selected project documents. The decision card lets you approve the plan, request a revision, or abandon it. See [Plan mode](/en/concepts/plan-mode) and [Workflows and plans](/en/concepts/workflows).
 
 ## Example Prompts by Analysis Type
 
@@ -60,7 +80,7 @@ MapX Agent maintains context across your conversation, so you can iterate on res
 - **Changing the visual:** *"Switch to a dark basemap"* or *"Color the points by revenue instead of category"*
 - **Drilling deeper:** *"Which of those locations have the highest foot traffic?"*
 
-Each follow-up updates the map in place — you're always building on the previous result rather than starting over.
+Name the layer or result you want to refine. If two layers have similar names, select the intended one with `/`.
 
 ## Tips for Better Prompts
 

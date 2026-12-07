@@ -1,60 +1,215 @@
 {
-  "generatedAt": "2026-08-12T05:36:18.720Z",
+  "generatedAt": "2026-12-07T05:25:34.312Z",
   "skills": [
     {
+      "name": "analysis",
+      "description": "Platform spatial-analysis workflow: enumerate templates, inspect parameters, submit deterministic runs, and block-wait only when the next step depends on the result. Use when the user asks for a buffer, proximity, overlay, network, terrain, cost or statistics analysis that should run through the analysis platform instead of ad-hoc queries or scripts.",
+      "audience": "in-product",
+      "path": "skills/analysis/SKILL.md"
+    },
+    {
+      "name": "atlas-layout",
+      "description": "Workflow for composing and verifying a MapX Agent Live Atlas layout without creating unnecessary versions. Use when the user asks for a map layout, atlas page, cartographic poster, report figure, or when an AI turn must update a multi-element layout before delivery.",
+      "audience": "in-product",
+      "path": "skills/atlas-layout/SKILL.md"
+    },
+    {
+      "name": "chart-generation",
+      "description": "Chart workflow: aggregate the data yourself, emit a compact domain spec, and let the server compiler turn it into a themed, editable ECharts option. Use when the user asks for a chart, or when a comparison / trend / composition / correlation / distribution is central.",
+      "audience": "in-product",
+      "path": "skills/chart-generation/SKILL.md"
+    },
+    {
       "name": "data-cleaning",
-      "description": "Guides for converting tabular data (CSV/Excel/TSV) to properly-typed GeoJSON. Covers field type inference, numeric coercion, handling missing/dirty values, and mandatory data quality reporting after import. Use this skill whenever converting CSV/Excel to GeoJSON for map visualization.",
+      "description": "Converting CSV/Excel/TSV to properly-typed GeoJSON: field type inference, numeric coercion, missing and dirty values, and the mandatory data-quality report after import. Use when converting a table or spreadsheet into a map layer and numeric fields must end up as real numbers.",
+      "audience": "in-product",
       "path": "skills/data-cleaning/SKILL.md"
     },
     {
+      "name": "deliverable-cartography",
+      "description": "Delivery-grade cartography: visual hierarchy, one hue per theme, palettes, opacity so stacked fills do not bury each other, gap-vs-covered semantics, legends, typography, labels, and the capture-and-look loop. Use when a plan run or analysis turn hands layers to a human - before styling deliverables, when polygons overlap or a blind-spot layer looks blank, when the user wants a prettier map or a colour choice, or when the map looks busy or unreadable.",
+      "audience": "in-product",
+      "path": "skills/deliverable-cartography/SKILL.md"
+    },
+    {
+      "name": "document-ingest",
+      "description": "Extract project PDFs and DOCX files to a location index for evidence-based answers. Use when locating a short passage, reviewing a long document, comparing materials or synthesizing evidence across sections.",
+      "audience": "in-product",
+      "path": "skills/document-ingest/SKILL.md"
+    },
+    {
       "name": "gdal",
-      "description": "GDAL/OGR command-line geospatial tools reference. Use this skill anytime the user needs to convert, reproject, clip, query, analyze, or otherwise process vector or raster geodata. Instead of guessing flags, consult this skill for exact syntax and common recipes.",
+      "description": "GDAL/OGR command-line reference: exact syntax and recipes to convert, reproject, clip, query or otherwise process vector and raster geodata. Use when a file-level geospatial operation is needed (format, CRS, clip, tile) and no platform analysis template covers it.",
+      "audience": "in-product",
       "path": "skills/gdal/SKILL.md"
     },
     {
       "name": "geocoding",
-      "description": "Geocode addresses to coordinates (forward) and coordinates to addresses (reverse) using a Python helper script. Supports free OpenStreetMap-based APIs (Nominatim, Photon) and Tianditu (天地图) for China-optimized results. Use this skill whenever the user needs to find coordinates for an address, get an address for a coordinate pair, batch-geocode a CSV/JSON file of addresses, or convert address data into GeoJSON for display on the map. Nominatim/Photon require no API key; Tianditu requires a TIANDITU_TK key.",
+      "description": "Address ↔ coordinate conversion through a Python helper: forward and reverse geocoding with Nominatim/Photon (no key) or Tianditu (`天地图`) for China-optimised results, including batch CSV/JSON jobs and GeoJSON output. Use when the user needs coordinates for an address, an address for a coordinate pair, or a batch of addresses placed on the map. For mainland China prefer Tianditu; combine nearby POI searches into one `search.py` call instead of issuing one request per keyword.",
+      "audience": "in-product",
       "path": "skills/geocoding/SKILL.md"
     },
     {
+      "name": "geodata-download",
+      "description": "Bringing open geodata for a region into the map: built-in catalog first, then the per-family source order (Overture before OSM, Copernicus DEM before SRTM) under the 2GB/file and 5GB/task caps, with window reads, clip before import and attribution. Downloads run inside the data-downloader sub-agent. Use when a region needs geodata imported from the built-in catalog or downloaded from an external source.",
+      "audience": "in-product",
+      "path": "skills/geodata-download/SKILL.md"
+    },
+    {
+      "name": "layer-editing",
+      "description": "Editing vector features and attribute tables through the MCP tools: paginated reads, batch attribute updates, add/drop fields, whole-geometry replacement, and bulk or computed edits via Python plus map_refresh_layer_data. Use when the user asks to add, change or delete rows, columns or geometries in an existing layer.",
+      "audience": "in-product",
+      "path": "skills/layer-editing/SKILL.md"
+    },
+    {
       "name": "layer-style-editing",
-      "description": "LLM workflow for editing layer styles via MCP tools. Covers the complete flow: inspect current style, choose renderer, construct incremental updates, apply, verify. Use this skill together with the styles skill for JSON schema reference.",
+      "description": "Style-editing workflow for the MCP tools: inspect the current style, choose a renderer, send incremental updates, then verify. Use when a layer's colours, renderer, categories, labels, legend or symbols need to change; pair it with the styles skill for the JSON schema.",
+      "audience": "in-product",
       "path": "skills/layer-style-editing/SKILL.md"
     },
     {
       "name": "mapx-cli",
-      "description": "mapx-cli Skill Manual",
-      "path": "skills/mapx-cli/SKILL.md"
+      "description": "Install and drive the mapx command-line client to create MapX projects, upload data, control the map, edit layer styles, and generate reports. Use when an outside agent or a third-party platform needs to work with MapX spatial data through the mapx CLI.",
+      "audience": "external",
+      "path": "skills-external/mapx-cli/SKILL.md"
     },
     {
       "name": "overpass",
-      "description": "Query OpenStreetMap data via the Overpass API using a Python helper script. Use this skill whenever the user needs to search for OSM features, download map data by location or tags, find nearby POIs, or extract geometries from OpenStreetMap. **IMPORTANT: Always limit queries to ≤50 MB by using** `[maxsize:52428800]` and bounding boxes or tag filters to narrow scope.",
+      "description": "Overpass API / OSM reference plus the query helper script: Overpass QL, the common tag lookups, and city-scale extracts that always stay under the 50MB cap (`[maxsize:52428800]`). Batch or region-scale extracts are delegated to the data-downloader sub-agent. Use when a small on-demand OSM lookup is needed (features by tag or bbox), or inside the data-downloader sub-agent.",
+      "audience": "in-product",
       "path": "skills/overpass/SKILL.md"
     },
     {
+      "name": "presentation-generation",
+      "description": "Native editable PPT delivery: outline, one message per slide, DeckSpec compiled server-side, then revised with map_patch_report. Use when the user asks for a PPT, presentation, slides or deck.",
+      "audience": "in-product",
+      "path": "skills/presentation-generation/SKILL.md"
+    },
+    {
       "name": "qgis",
-      "description": "QGIS PyQGIS standalone scripting and Processing Toolbox algorithms reference. Use this skill whenever the user needs to run QGIS processing algorithms headlessly via Python, use the qgis_process CLI, or find algorithm IDs for vector geometry, overlay, raster, or analysis operations. Prefer qgis_process CLI over PyQGIS for simple tasks — no Python setup needed, just shell commands.",
+      "description": "QGIS Processing reference: the qgis_process CLI and PyQGIS for headless algorithms (geometry repair, simplification, raster operations) and for finding algorithm IDs. Use when GDAL has no ready equivalent and the platform analysis templates do not cover the operation.",
+      "audience": "in-product",
       "path": "skills/qgis/SKILL.md"
     },
     {
       "name": "report-generation",
-      "description": "Report Generation Skill",
+      "description": "Interactive HTML research-report delivery: author a self-contained HTML file and save it with map_save_report, then revise it in place by report_id. Use when the user asks for a report (the default genre) or a whole-study deliverable rather than a single chart.",
+      "audience": "in-product",
       "path": "skills/report-generation/SKILL.md"
     },
     {
+      "name": "scenario-planning-15min-life-circle",
+      "description": "Method know-how for the \"15-minute life circle\" use case (Jakarta): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks about facility coverage, service gaps or life-circle accessibility for schools, clinics or green space, or opens this card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-15min-life-circle/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-agri-suitability",
+      "description": "Method know-how for the \"agricultural suitability\" use case (Mekong Delta): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks where rice, aquaculture or upland crops fit best, how cropland should be protected, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-agri-suitability/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-carrying-capacity",
+      "description": "Method know-how for the \"carrying capacity\" use case (Jakarta): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks how much development a city or district can carry under terrain, flood and rainfall constraints, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-carrying-capacity/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-city-checkup",
+      "description": "Method know-how for the \"urban physical examination\" use case (Nairobi): the operators, the parameters and the deliverables this kind of ward-level multi-dimension assessment expects. Use when the user asks for an urban physical examination, a ward-level shortfall diagnosis across living dimensions, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-city-checkup/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-facility-siting",
+      "description": "Method know-how for the \"public facility siting\" use case (Dar es Salaam): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks where to place new schools or clinics, how much coverage a new site would add, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-facility-siting/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-landuse-conflict",
+      "description": "Method know-how for the \"land-use and ecological conflict\" use case (Kigali): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks whether construction sits on ecological space, steep slopes or waterways, which conflicts to fix first, or opens this card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-landuse-conflict/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-park-green-capacity",
+      "description": "Method know-how for the \"park environmental capacity and low-carbon\" use case (Red River Delta): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks how much environmental pressure an industrial-park cluster carries, whether green energy and green space keep up, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-park-green-capacity/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-park-growth",
+      "description": "Method know-how for the \"park growth and land efficiency\" use case (Red River Delta): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks how fast an industrial-park cluster expanded, whether it filled in or sprawled, how intensively the land is used, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-park-growth/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-park-siting",
+      "description": "Method know-how for the \"industrial park siting\" use case (Nakuru County, Kenya): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks where to site an industrial park or special economic zone, how candidate sites rank, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-park-siting/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-rural-hazard-resettlement",
+      "description": "Method know-how for the \"rural hazard and resettlement\" use case (Rwanda): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks which villages sit in landslide or flood-prone ground, how to rank relocation, where safe host sites are, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-rural-hazard-resettlement/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-rural-settlement-system",
+      "description": "Method know-how for the \"rural settlement system\" use case (Rwanda): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks which villages to keep, merge or relocate, where central villages should go, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-rural-settlement-system/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-suitability-baseline",
+      "description": "Method know-how for the \"development suitability baseline\" use case (Nairobi): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks to screen buildable land, ecological constraints or development boundaries for a city, or opens this scenario card and asks to run it.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-suitability-baseline/SKILL.md"
+    },
+    {
+      "name": "scenario-planning-urban-growth-monitor",
+      "description": "Method know-how for the \"urban growth monitor\" use case (Hanoi): the operators, the parameters and the deliverables this kind of study expects. Use when the user asks how fast a city expanded, where growth went, or how to steer it, or opens this scenario card.",
+      "audience": "in-product",
+      "path": "skills/scenario-planning-urban-growth-monitor/SKILL.md"
+    },
+    {
       "name": "spatial",
-      "description": "Spatial data processing principles, algorithms, and tool selection guide. Covers coordinate reference systems, data models, core geometric algorithms (Douglas-Peucker, Haversine, ray casting, etc.), coordinate precision, and common pitfalls. Use this skill when designing spatial data pipelines, choosing between GDAL/QGIS/PostGIS for a task, or understanding how a specific algorithm works. References the gdal and qgis skills for tool-specific command syntax.",
+      "description": "Spatial principles behind the tools: the platform CRS contracts, data models, core algorithms (Douglas-Peucker, Haversine, ray casting), coordinate precision, common pitfalls and GDAL vs QGIS vs PostGIS selection. Use when designing a pipeline, choosing an algorithm, or explaining a suspicious result.",
+      "audience": "in-product",
       "path": "skills/spatial/SKILL.md"
     },
     {
       "name": "styles",
-      "description": "Complete reference for MapX Agent layer styles. Covers geometry types (circle/line/fill, plus raster for COG layers), renderer types (single/categorized/graduated/heatmap/interpolated/multi_field/chart, plus rgb/color/hillshade for raster layers), paint keys per geometry, label annotation, legend toggle, JSON schemas, and examples. Use this skill when modifying layer styles via map_update_layer_style or map_import_file MCP tools.",
+      "description": "The JSON schema for MapX Agent layer styles: geometry types, all 18 renderers (7 native, raster, 3D), paint keys per geometry, labels, legends, palettes, symbols and worked examples. Use when constructing the renderer argument for map_update_layer_style or map_import_file.",
+      "audience": "in-product",
       "path": "skills/styles/SKILL.md"
     },
     {
       "name": "tianditu",
-      "description": "Tianditu (天地图) POI search and administrative division query via HTTP API. Search for places by keyword (with spatial filters: bounding box, admin area, nearby radius) and retrieve administrative boundary polygons. Results are returned as GeoJSON for direct use with map_import_file on the map. Requires TIANDITU_TK environment variable (API key).",
+      "description": "Tianditu (`天地图`) POI search and administrative boundaries for China: keyword search with bbox / admin-area / nearby filters, plus boundary polygons, returned as GeoJSON ready for map_import_file. Requires the TIANDITU_TK environment variable. Use when a Chinese place, POI or administrative boundary must be located.",
+      "audience": "in-product",
       "path": "skills/tianditu/SKILL.md"
+    },
+    {
+      "name": "web-scraping",
+      "description": "Fetching data from arbitrary websites into the session: plain HTTP fetches with a browser TLS fingerprint, embedded-JSON extraction from HTML, a headless-Chromium network capture that records XHR/GraphQL traffic like the DevTools Network panel, and replay of any captured request with an editable payload. Use when the user asks to pull data from a website or web app (a listing page, a map search UI, a JSON/GraphQL endpoint behind a page) rather than from a curated geodata source.",
+      "audience": "in-product",
+      "path": "skills/web-scraping/SKILL.md"
+    },
+    {
+      "name": "word-report-generation",
+      "description": "Editable Word (.docx) consulting-report delivery: framework, chapters and a DocSpec compiled server-side, then revised with map_patch_report. Use when the user asks for a Word, editable or formal consulting report.",
+      "audience": "in-product",
+      "path": "skills/word-report-generation/SKILL.md"
+    },
+    {
+      "name": "workflow",
+      "description": "AI-native planning and execution: build the session plan as an explicit graph, review it with the human, run it server-side with per-step artifacts and credits, then publish it as a reusable asset. Use when the request needs two or more analysis steps, a deliverable built on several operations, or a process the user wants to repeat on other data.",
+      "audience": "in-product",
+      "path": "skills/workflow/SKILL.md"
     }
   ]
 }

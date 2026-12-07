@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-24T15:08:53.531Z",
+  "generatedAt": "2026-12-07T05:25:34.312Z",
   "endpoints": [
     {
       "method": "POST",
@@ -69,6 +69,18 @@
     },
     {
       "method": "GET",
+      "path": "/api/admin/sessions/:sid/file-content-stream",
+      "file": "admin.ts",
+      "router": "adminRoutes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/sessions/:sid/layers/:layerId/tiles/:version/:z/:x/:y",
+      "file": "admin.ts",
+      "router": "adminRoutes"
+    },
+    {
+      "method": "GET",
       "path": "/api/admin/usage",
       "file": "admin.ts",
       "router": "adminRoutes"
@@ -93,7 +105,19 @@
     },
     {
       "method": "GET",
+      "path": "/api/admin/users/:id/projects",
+      "file": "admin.ts",
+      "router": "adminRoutes"
+    },
+    {
+      "method": "GET",
       "path": "/api/admin/users/:id/usage",
+      "file": "admin.ts",
+      "router": "adminRoutes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users/:userId/sessions/:sessionId/workspace",
       "file": "admin.ts",
       "router": "adminRoutes"
     },
@@ -285,6 +309,18 @@
     },
     {
       "method": "POST",
+      "path": "/api/internal/check-analysis-dispatch",
+      "file": "internal.ts",
+      "router": "internalRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/check-document-review",
+      "file": "internal.ts",
+      "router": "internalRoutes"
+    },
+    {
+      "method": "POST",
       "path": "/api/internal/db-export",
       "file": "internal.ts",
       "router": "internalRoutes"
@@ -346,6 +382,12 @@
     {
       "method": "POST",
       "path": "/api/internal/get-chart-asset",
+      "file": "internal.ts",
+      "router": "internalRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/get-document-review",
       "file": "internal.ts",
       "router": "internalRoutes"
     },
@@ -453,6 +495,18 @@
     },
     {
       "method": "POST",
+      "path": "/api/internal/read-review-material",
+      "file": "internal.ts",
+      "router": "internalRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/read-task-source",
+      "file": "internal.ts",
+      "router": "internalRoutes"
+    },
+    {
+      "method": "POST",
       "path": "/api/internal/record-usage",
       "file": "internal.ts",
       "router": "internalRoutes"
@@ -484,6 +538,12 @@
     {
       "method": "POST",
       "path": "/api/internal/set-layer-visibility",
+      "file": "internal.ts",
+      "router": "internalRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/turn/checkpoint",
       "file": "internal.ts",
       "router": "internalRoutes"
     },
@@ -698,6 +758,30 @@
       "router": "chatRoutes"
     },
     {
+      "method": "POST",
+      "path": "/api/sessions/:id/chat/latency",
+      "file": "chat.ts",
+      "router": "chatRoutes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/:id/chat/queue",
+      "file": "chat-queue.ts",
+      "router": "chatQueueRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/:id/chat/queue",
+      "file": "chat-queue.ts",
+      "router": "chatQueueRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/:id/chat/steer",
+      "file": "chat.ts",
+      "router": "chatRoutes"
+    },
+    {
       "method": "GET",
       "path": "/api/sessions/:id/decks",
       "file": "layouts.ts",
@@ -714,6 +798,24 @@
       "path": "/api/sessions/:id/decks/:deckId",
       "file": "layouts.ts",
       "router": "layoutRoutes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/:id/download-agents",
+      "file": "download-agents.ts",
+      "router": "downloadAgentRoutes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/:id/download-agents/:agentThreadId/items",
+      "file": "download-agents.ts",
+      "router": "downloadAgentRoutes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/:id/download-jobs",
+      "file": "download-jobs.ts",
+      "router": "downloadJobRoutes"
     },
     {
       "method": "GET",
@@ -1036,6 +1138,12 @@
     {
       "method": "POST",
       "path": "/api/sessions/:id/layouts/:layoutId/duplicate",
+      "file": "layouts.ts",
+      "router": "layoutRoutes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/:id/layouts/:layoutId/exports/:assetId",
       "file": "layouts.ts",
       "router": "layoutRoutes"
     },
@@ -1629,6 +1737,24 @@
     },
     {
       "method": "POST",
+      "path": "/download-job/begin",
+      "file": "download-job-internal.ts",
+      "router": "downloadJobInternalRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/download-job/finish",
+      "file": "download-job-internal.ts",
+      "router": "downloadJobInternalRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/download-job/progress",
+      "file": "download-job-internal.ts",
+      "router": "downloadJobInternalRoutes"
+    },
+    {
+      "method": "POST",
       "path": "/feature-table",
       "file": "layer-edit-internal.ts",
       "router": "layerEditInternalRoutes"
@@ -1638,6 +1764,12 @@
       "path": "/get-feature",
       "file": "layer-edit-internal.ts",
       "router": "layerEditInternalRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/layout/apply-and-preview",
+      "file": "layout-internal.ts",
+      "router": "layoutInternalRoutes"
     },
     {
       "method": "POST",
@@ -1689,7 +1821,19 @@
     },
     {
       "method": "POST",
+      "path": "/layout/qc",
+      "file": "layout-internal.ts",
+      "router": "layoutInternalRoutes"
+    },
+    {
+      "method": "POST",
       "path": "/layout/render",
+      "file": "layout-internal.ts",
+      "router": "layoutInternalRoutes"
+    },
+    {
+      "method": "POST",
+      "path": "/layout/render-bundle",
       "file": "layout-internal.ts",
       "router": "layoutInternalRoutes"
     },

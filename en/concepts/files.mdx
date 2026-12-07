@@ -42,7 +42,7 @@ From the Data panel you can:
 
 - **Upload files** — add new data or documents to the project.
 - **Preview a file** — click a row to open it in the preview canvas (see below).
-- **Reference a file in chat** — click the quote button on a row to attach the file to the chat, or use **@** in the input to insert its name.
+- **Reference a file in chat** — click the quote button on a row to attach the file to the chat, or type `/` in chat and select it under **Files**.
 - **Download files** — single downloads are available on paid plans.
 - **Batch manage** — enter Select mode to download or delete several files at once.
 
@@ -63,6 +63,18 @@ Previews are tailored to the file type:
 ![Text preview of a Markdown document in the preview canvas, rendering its headings, lists, and tables](/images/concepts/file-preview.png)
 
 File contents are stored server-side and streamed to the browser as needed, so large files stay responsive. When the AI works with a file, it can return a file card in the conversation with the same preview.
+
+## Review project documents
+
+Upload a PDF or a Word document (`.docx`) to the project. Type `/` in chat, choose **Files**, and select the material you want to use. For a comparison, select both versions before sending your question. For example:
+
+> Compare the draft and final parks plans. Does each measure walking time to a park boundary or to a public entrance? Quote the wording from each version.
+
+A short lookup can be answered directly in chat. For a longer review or a comparison, open the **Document review** card. Each verified finding includes the file name, a short quotation, and its location. PDFs use page numbers counted from the first page, including the cover. Word files use paragraph numbers or table and row numbers, with the heading path when available.
+
+![Example from a fictional parks brief. The review quotes page 4 on measuring walking time to a public entrance.](/images/concepts/chat/document-review.png)
+
+Check the uncovered material listed on the card before citing the result. A scanned PDF page without selectable text may have no passage to verify. Upload a searchable copy to include it in the comparison.
 
 ## Deleting Files
 

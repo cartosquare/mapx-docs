@@ -5,20 +5,13 @@ description: "Plan mode makes MapX Agent research first and act only after you a
 keywords: ["plan mode", "plan", "approval", "research", "clarifying questions", "plan document", "read-only"]
 ---
 
-Plan mode is the switch in the chat input, and it is **on by default**. While it is on, MapX Agent does not touch your project until you approve a plan: it asks what it needs to know, studies your data read-only, writes the plan, and stops. Turn it off and the AI acts immediately.
+A new project starts with **Plan Mode** off. Turn it on in the chat input to review a plan before execution. Choosing a suggested question in a scenario also turns it on and fills the input so you can edit the question before sending it.
 
 ![The Plan mode toggle in the chat input row, next to the reasoning level and send button](/images/concepts/plan-mode-toggle.png)
 
 ## What changes while it is on
 
-| | Plan mode on | Plan mode off |
-|---|---|---|
-| The AI can | read your layers and files, describe analysis tools, ask questions, write the plan | do anything its tools allow |
-| The AI cannot | import or download data, create layers, charts or reports, run analysis or workflows | — |
-| Your project | stays unchanged until you approve | changes while the AI works |
-| What you get | a plan document and a decision card | a direct result |
-
-The read-only rule is enforced on the server, not just in the prompt: a planning turn that tries to write gets `plan_readonly`. Data the plan needs is **declared** in the plan — source, location, size, licence — and fetched during execution, after approval.
+A single lookup or a small change, such as restyling a layer, can still finish directly. For work that needs a plan, MapX Agent inspects your project layers and selected documents, asks about unresolved choices, and presents a decision card. The plan records any data it still needs to fetch. Approve the plan to start those downloads and run its steps.
 
 ## The flow
 
@@ -28,7 +21,7 @@ The read-only rule is enforced on the server, not just in the prompt: a planning
   </Step>
 
   <Step title="Answer the questions">
-    MapX Agent asks the questions that would change the plan — usually three or more, in a single card covering study area, method, precision, budget and deliverables. Each question carries a **recommended** option first, and the card shows an answer window. If the window closes unanswered, the plan continues with those recommended defaults and lists them as assumptions.
+    Answer the questions about the study area, method, or deliverables. To accept the suggested choices, select **Continue with default**. The plan records those assumptions for you to review.
   </Step>
 
   <Step title="The AI researches">
@@ -98,7 +91,7 @@ The gate is deliberate: a plan that cannot run is not shown as ready. The blocks
 
 | What you see | What it means | What to do |
 |---|---|---|
-| Research incomplete | Fewer than three clarified questions | Answer the questions, or let the defaults stand |
+| Research incomplete | Key choices still need confirmation | Answer the open questions or explicitly choose the suggested defaults |
 | A required input has no data source | Nothing is bound and nothing is declared for that slot | Bind a layer, declare where the data comes from, or accept the risk explicitly |
 | Acquisition details incomplete | A declared download is missing its location, licence or size | Add the missing details, or accept the risk |
 | Compilation failed | A step refers to a template or parameter that does not exist | Send a revision so the step is corrected |

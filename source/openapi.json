@@ -127,12 +127,49 @@
                                 "minimum": 0,
                                 "maximum": 85
                               },
+                              "viewSaved": {
+                                "type": "boolean",
+                                "description": "Whether the user explicitly saved this viewport as the project's entry view."
+                              },
+                              "mode3d": {
+                                "type": "boolean",
+                                "description": "Whether the map is in 3D view mode."
+                              },
+                              "sky": {
+                                "type": "boolean",
+                                "description": "Whether the 3D sky effect is enabled."
+                              },
+                              "terrain": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "sourceUrl": {
+                                        "type": "string",
+                                        "description": "DEM terrain source URL."
+                                      },
+                                      "exaggeration": {
+                                        "description": "Terrain elevation exaggeration factor.",
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "sourceUrl"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "3D terrain config; null disables terrain."
+                              },
                               "basemap": {
                                 "type": "object",
                                 "properties": {
                                   "style": {
                                     "type": "string",
-                                    "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels)."
+                                    "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels), none (no basemap, plain white background)."
                                   },
                                   "categories": {
                                     "description": "Basemap category overrides. Allowed keys: background, water, green, roads, buildings, aeroway, boundaries, labels. Omitted categories keep their built-in defaults.",
@@ -159,6 +196,59 @@
                                 ],
                                 "additionalProperties": false,
                                 "description": "Basemap style and per-category overrides."
+                              },
+                              "legendSurface": {
+                                "type": "string",
+                                "enum": [
+                                  "auto",
+                                  "light",
+                                  "dark"
+                                ],
+                                "description": "Legend background tone: auto (follow the basemap), light or dark."
+                              },
+                              "legendOpacity": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1,
+                                "description": "Legend background opacity multiplier (0-1, default 1; 0 = borderless floating text). Text stays fully opaque."
+                              },
+                              "legendLayout": {
+                                "type": "object",
+                                "properties": {
+                                  "corner": {
+                                    "type": "string",
+                                    "enum": [
+                                      "tl",
+                                      "tr",
+                                      "bl",
+                                      "br"
+                                    ],
+                                    "description": "Anchor corner of the map container."
+                                  },
+                                  "offsetX": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "description": "Horizontal offset in px from the anchor corner, positive inward."
+                                  },
+                                  "offsetY": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "description": "Vertical offset in px from the anchor corner, positive inward."
+                                  },
+                                  "width": {
+                                    "description": "Explicit legend width in px (160-1200); omitted = auto (max 288).",
+                                    "type": "number",
+                                    "minimum": 160,
+                                    "maximum": 1200
+                                  }
+                                },
+                                "required": [
+                                  "corner",
+                                  "offsetX",
+                                  "offsetY"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Legend placement inside the map container. Omitted = bottom-left corner, auto width."
                               },
                               "countryMask": {
                                 "description": "Inverted-polygon mask that hides the basemap outside a country. Omitted or null means no country mask.",
@@ -196,7 +286,6 @@
                                 ]
                               },
                               "customMask": {
-                                "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask.",
                                 "anyOf": [
                                   {
                                     "type": "object",
@@ -218,7 +307,8 @@
                                   {
                                     "type": "null"
                                   }
-                                ]
+                                ],
+                                "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask."
                               }
                             },
                             "additionalProperties": false,
@@ -605,12 +695,49 @@
                         "minimum": 0,
                         "maximum": 85
                       },
+                      "viewSaved": {
+                        "type": "boolean",
+                        "description": "Whether the user explicitly saved this viewport as the project's entry view."
+                      },
+                      "mode3d": {
+                        "type": "boolean",
+                        "description": "Whether the map is in 3D view mode."
+                      },
+                      "sky": {
+                        "type": "boolean",
+                        "description": "Whether the 3D sky effect is enabled."
+                      },
+                      "terrain": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "sourceUrl": {
+                                "type": "string",
+                                "description": "DEM terrain source URL."
+                              },
+                              "exaggeration": {
+                                "description": "Terrain elevation exaggeration factor.",
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "sourceUrl"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "3D terrain config; null disables terrain."
+                      },
                       "basemap": {
                         "type": "object",
                         "properties": {
                           "style": {
                             "type": "string",
-                            "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels)."
+                            "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels), none (no basemap, plain white background)."
                           },
                           "categories": {
                             "description": "Basemap category overrides. Allowed keys: background, water, green, roads, buildings, aeroway, boundaries, labels. Omitted categories keep their built-in defaults.",
@@ -637,6 +764,59 @@
                         ],
                         "additionalProperties": false,
                         "description": "Basemap style and per-category overrides."
+                      },
+                      "legendSurface": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "light",
+                          "dark"
+                        ],
+                        "description": "Legend background tone: auto (follow the basemap), light or dark."
+                      },
+                      "legendOpacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Legend background opacity multiplier (0-1, default 1; 0 = borderless floating text). Text stays fully opaque."
+                      },
+                      "legendLayout": {
+                        "type": "object",
+                        "properties": {
+                          "corner": {
+                            "type": "string",
+                            "enum": [
+                              "tl",
+                              "tr",
+                              "bl",
+                              "br"
+                            ],
+                            "description": "Anchor corner of the map container."
+                          },
+                          "offsetX": {
+                            "type": "number",
+                            "minimum": 0,
+                            "description": "Horizontal offset in px from the anchor corner, positive inward."
+                          },
+                          "offsetY": {
+                            "type": "number",
+                            "minimum": 0,
+                            "description": "Vertical offset in px from the anchor corner, positive inward."
+                          },
+                          "width": {
+                            "description": "Explicit legend width in px (160-1200); omitted = auto (max 288).",
+                            "type": "number",
+                            "minimum": 160,
+                            "maximum": 1200
+                          }
+                        },
+                        "required": [
+                          "corner",
+                          "offsetX",
+                          "offsetY"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Legend placement inside the map container. Omitted = bottom-left corner, auto width."
                       },
                       "countryMask": {
                         "description": "Inverted-polygon mask that hides the basemap outside a country. Omitted or null means no country mask.",
@@ -674,7 +854,6 @@
                         ]
                       },
                       "customMask": {
-                        "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask.",
                         "anyOf": [
                           {
                             "type": "object",
@@ -696,7 +875,8 @@
                           {
                             "type": "null"
                           }
-                        ]
+                        ],
+                        "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask."
                       }
                     },
                     "additionalProperties": false,
@@ -711,7 +891,7 @@
                       0,
                       0
                     ],
-                    "zoom": 2,
+                    "zoom": 0,
                     "bearing": 0,
                     "pitch": 0,
                     "basemap": {
@@ -771,12 +951,49 @@
                           "minimum": 0,
                           "maximum": 85
                         },
+                        "viewSaved": {
+                          "type": "boolean",
+                          "description": "Whether the user explicitly saved this viewport as the project's entry view."
+                        },
+                        "mode3d": {
+                          "type": "boolean",
+                          "description": "Whether the map is in 3D view mode."
+                        },
+                        "sky": {
+                          "type": "boolean",
+                          "description": "Whether the 3D sky effect is enabled."
+                        },
+                        "terrain": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "sourceUrl": {
+                                  "type": "string",
+                                  "description": "DEM terrain source URL."
+                                },
+                                "exaggeration": {
+                                  "description": "Terrain elevation exaggeration factor.",
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "sourceUrl"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "3D terrain config; null disables terrain."
+                        },
                         "basemap": {
                           "type": "object",
                           "properties": {
                             "style": {
                               "type": "string",
-                              "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels)."
+                              "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels), none (no basemap, plain white background)."
                             },
                             "categories": {
                               "description": "Basemap category overrides. Allowed keys: background, water, green, roads, buildings, aeroway, boundaries, labels. Omitted categories keep their built-in defaults.",
@@ -803,6 +1020,59 @@
                           ],
                           "additionalProperties": false,
                           "description": "Basemap style and per-category overrides."
+                        },
+                        "legendSurface": {
+                          "type": "string",
+                          "enum": [
+                            "auto",
+                            "light",
+                            "dark"
+                          ],
+                          "description": "Legend background tone: auto (follow the basemap), light or dark."
+                        },
+                        "legendOpacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1,
+                          "description": "Legend background opacity multiplier (0-1, default 1; 0 = borderless floating text). Text stays fully opaque."
+                        },
+                        "legendLayout": {
+                          "type": "object",
+                          "properties": {
+                            "corner": {
+                              "type": "string",
+                              "enum": [
+                                "tl",
+                                "tr",
+                                "bl",
+                                "br"
+                              ],
+                              "description": "Anchor corner of the map container."
+                            },
+                            "offsetX": {
+                              "type": "number",
+                              "minimum": 0,
+                              "description": "Horizontal offset in px from the anchor corner, positive inward."
+                            },
+                            "offsetY": {
+                              "type": "number",
+                              "minimum": 0,
+                              "description": "Vertical offset in px from the anchor corner, positive inward."
+                            },
+                            "width": {
+                              "description": "Explicit legend width in px (160-1200); omitted = auto (max 288).",
+                              "type": "number",
+                              "minimum": 160,
+                              "maximum": 1200
+                            }
+                          },
+                          "required": [
+                            "corner",
+                            "offsetX",
+                            "offsetY"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Legend placement inside the map container. Omitted = bottom-left corner, auto width."
                         },
                         "countryMask": {
                           "description": "Inverted-polygon mask that hides the basemap outside a country. Omitted or null means no country mask.",
@@ -840,7 +1110,6 @@
                           ]
                         },
                         "customMask": {
-                          "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask.",
                           "anyOf": [
                             {
                               "type": "object",
@@ -862,7 +1131,8 @@
                             {
                               "type": "null"
                             }
-                          ]
+                          ],
+                          "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask."
                         }
                       },
                       "additionalProperties": false,
@@ -1211,12 +1481,49 @@
                           "minimum": 0,
                           "maximum": 85
                         },
+                        "viewSaved": {
+                          "type": "boolean",
+                          "description": "Whether the user explicitly saved this viewport as the project's entry view."
+                        },
+                        "mode3d": {
+                          "type": "boolean",
+                          "description": "Whether the map is in 3D view mode."
+                        },
+                        "sky": {
+                          "type": "boolean",
+                          "description": "Whether the 3D sky effect is enabled."
+                        },
+                        "terrain": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "sourceUrl": {
+                                  "type": "string",
+                                  "description": "DEM terrain source URL."
+                                },
+                                "exaggeration": {
+                                  "description": "Terrain elevation exaggeration factor.",
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "sourceUrl"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "3D terrain config; null disables terrain."
+                        },
                         "basemap": {
                           "type": "object",
                           "properties": {
                             "style": {
                               "type": "string",
-                              "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels)."
+                              "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels), none (no basemap, plain white background)."
                             },
                             "categories": {
                               "description": "Basemap category overrides. Allowed keys: background, water, green, roads, buildings, aeroway, boundaries, labels. Omitted categories keep their built-in defaults.",
@@ -1243,6 +1550,59 @@
                           ],
                           "additionalProperties": false,
                           "description": "Basemap style and per-category overrides."
+                        },
+                        "legendSurface": {
+                          "type": "string",
+                          "enum": [
+                            "auto",
+                            "light",
+                            "dark"
+                          ],
+                          "description": "Legend background tone: auto (follow the basemap), light or dark."
+                        },
+                        "legendOpacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1,
+                          "description": "Legend background opacity multiplier (0-1, default 1; 0 = borderless floating text). Text stays fully opaque."
+                        },
+                        "legendLayout": {
+                          "type": "object",
+                          "properties": {
+                            "corner": {
+                              "type": "string",
+                              "enum": [
+                                "tl",
+                                "tr",
+                                "bl",
+                                "br"
+                              ],
+                              "description": "Anchor corner of the map container."
+                            },
+                            "offsetX": {
+                              "type": "number",
+                              "minimum": 0,
+                              "description": "Horizontal offset in px from the anchor corner, positive inward."
+                            },
+                            "offsetY": {
+                              "type": "number",
+                              "minimum": 0,
+                              "description": "Vertical offset in px from the anchor corner, positive inward."
+                            },
+                            "width": {
+                              "description": "Explicit legend width in px (160-1200); omitted = auto (max 288).",
+                              "type": "number",
+                              "minimum": 160,
+                              "maximum": 1200
+                            }
+                          },
+                          "required": [
+                            "corner",
+                            "offsetX",
+                            "offsetY"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Legend placement inside the map container. Omitted = bottom-left corner, auto width."
                         },
                         "countryMask": {
                           "description": "Inverted-polygon mask that hides the basemap outside a country. Omitted or null means no country mask.",
@@ -1280,7 +1640,6 @@
                           ]
                         },
                         "customMask": {
-                          "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask.",
                           "anyOf": [
                             {
                               "type": "object",
@@ -1302,7 +1661,8 @@
                             {
                               "type": "null"
                             }
-                          ]
+                          ],
+                          "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask."
                         }
                       },
                       "additionalProperties": false,
@@ -1694,12 +2054,49 @@
                         "minimum": 0,
                         "maximum": 85
                       },
+                      "viewSaved": {
+                        "type": "boolean",
+                        "description": "Whether the user explicitly saved this viewport as the project's entry view."
+                      },
+                      "mode3d": {
+                        "type": "boolean",
+                        "description": "Whether the map is in 3D view mode."
+                      },
+                      "sky": {
+                        "type": "boolean",
+                        "description": "Whether the 3D sky effect is enabled."
+                      },
+                      "terrain": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "sourceUrl": {
+                                "type": "string",
+                                "description": "DEM terrain source URL."
+                              },
+                              "exaggeration": {
+                                "description": "Terrain elevation exaggeration factor.",
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "sourceUrl"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "3D terrain config; null disables terrain."
+                      },
                       "basemap": {
                         "type": "object",
                         "properties": {
                           "style": {
                             "type": "string",
-                            "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels)."
+                            "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels), none (no basemap, plain white background)."
                           },
                           "categories": {
                             "description": "Basemap category overrides. Allowed keys: background, water, green, roads, buildings, aeroway, boundaries, labels. Omitted categories keep their built-in defaults.",
@@ -1726,6 +2123,59 @@
                         ],
                         "additionalProperties": false,
                         "description": "Basemap style and per-category overrides."
+                      },
+                      "legendSurface": {
+                        "type": "string",
+                        "enum": [
+                          "auto",
+                          "light",
+                          "dark"
+                        ],
+                        "description": "Legend background tone: auto (follow the basemap), light or dark."
+                      },
+                      "legendOpacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Legend background opacity multiplier (0-1, default 1; 0 = borderless floating text). Text stays fully opaque."
+                      },
+                      "legendLayout": {
+                        "type": "object",
+                        "properties": {
+                          "corner": {
+                            "type": "string",
+                            "enum": [
+                              "tl",
+                              "tr",
+                              "bl",
+                              "br"
+                            ],
+                            "description": "Anchor corner of the map container."
+                          },
+                          "offsetX": {
+                            "type": "number",
+                            "minimum": 0,
+                            "description": "Horizontal offset in px from the anchor corner, positive inward."
+                          },
+                          "offsetY": {
+                            "type": "number",
+                            "minimum": 0,
+                            "description": "Vertical offset in px from the anchor corner, positive inward."
+                          },
+                          "width": {
+                            "description": "Explicit legend width in px (160-1200); omitted = auto (max 288).",
+                            "type": "number",
+                            "minimum": 160,
+                            "maximum": 1200
+                          }
+                        },
+                        "required": [
+                          "corner",
+                          "offsetX",
+                          "offsetY"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Legend placement inside the map container. Omitted = bottom-left corner, auto width."
                       },
                       "countryMask": {
                         "description": "Inverted-polygon mask that hides the basemap outside a country. Omitted or null means no country mask.",
@@ -1763,7 +2213,6 @@
                         ]
                       },
                       "customMask": {
-                        "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask.",
                         "anyOf": [
                           {
                             "type": "object",
@@ -1785,7 +2234,8 @@
                           {
                             "type": "null"
                           }
-                        ]
+                        ],
+                        "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask."
                       }
                     },
                     "additionalProperties": false,
@@ -1840,12 +2290,49 @@
                           "minimum": 0,
                           "maximum": 85
                         },
+                        "viewSaved": {
+                          "type": "boolean",
+                          "description": "Whether the user explicitly saved this viewport as the project's entry view."
+                        },
+                        "mode3d": {
+                          "type": "boolean",
+                          "description": "Whether the map is in 3D view mode."
+                        },
+                        "sky": {
+                          "type": "boolean",
+                          "description": "Whether the 3D sky effect is enabled."
+                        },
+                        "terrain": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "sourceUrl": {
+                                  "type": "string",
+                                  "description": "DEM terrain source URL."
+                                },
+                                "exaggeration": {
+                                  "description": "Terrain elevation exaggeration factor.",
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "sourceUrl"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "3D terrain config; null disables terrain."
+                        },
                         "basemap": {
                           "type": "object",
                           "properties": {
                             "style": {
                               "type": "string",
-                              "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels)."
+                              "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels), none (no basemap, plain white background)."
                             },
                             "categories": {
                               "description": "Basemap category overrides. Allowed keys: background, water, green, roads, buildings, aeroway, boundaries, labels. Omitted categories keep their built-in defaults.",
@@ -1872,6 +2359,59 @@
                           ],
                           "additionalProperties": false,
                           "description": "Basemap style and per-category overrides."
+                        },
+                        "legendSurface": {
+                          "type": "string",
+                          "enum": [
+                            "auto",
+                            "light",
+                            "dark"
+                          ],
+                          "description": "Legend background tone: auto (follow the basemap), light or dark."
+                        },
+                        "legendOpacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1,
+                          "description": "Legend background opacity multiplier (0-1, default 1; 0 = borderless floating text). Text stays fully opaque."
+                        },
+                        "legendLayout": {
+                          "type": "object",
+                          "properties": {
+                            "corner": {
+                              "type": "string",
+                              "enum": [
+                                "tl",
+                                "tr",
+                                "bl",
+                                "br"
+                              ],
+                              "description": "Anchor corner of the map container."
+                            },
+                            "offsetX": {
+                              "type": "number",
+                              "minimum": 0,
+                              "description": "Horizontal offset in px from the anchor corner, positive inward."
+                            },
+                            "offsetY": {
+                              "type": "number",
+                              "minimum": 0,
+                              "description": "Vertical offset in px from the anchor corner, positive inward."
+                            },
+                            "width": {
+                              "description": "Explicit legend width in px (160-1200); omitted = auto (max 288).",
+                              "type": "number",
+                              "minimum": 160,
+                              "maximum": 1200
+                            }
+                          },
+                          "required": [
+                            "corner",
+                            "offsetX",
+                            "offsetY"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Legend placement inside the map container. Omitted = bottom-left corner, auto width."
                         },
                         "countryMask": {
                           "description": "Inverted-polygon mask that hides the basemap outside a country. Omitted or null means no country mask.",
@@ -1909,7 +2449,6 @@
                           ]
                         },
                         "customMask": {
-                          "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask.",
                           "anyOf": [
                             {
                               "type": "object",
@@ -1931,7 +2470,8 @@
                             {
                               "type": "null"
                             }
-                          ]
+                          ],
+                          "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask."
                         }
                       },
                       "additionalProperties": false,
@@ -2569,12 +3109,49 @@
                       "minimum": 0,
                       "maximum": 85
                     },
+                    "viewSaved": {
+                      "type": "boolean",
+                      "description": "Whether the user explicitly saved this viewport as the project's entry view."
+                    },
+                    "mode3d": {
+                      "type": "boolean",
+                      "description": "Whether the map is in 3D view mode."
+                    },
+                    "sky": {
+                      "type": "boolean",
+                      "description": "Whether the 3D sky effect is enabled."
+                    },
+                    "terrain": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "sourceUrl": {
+                              "type": "string",
+                              "description": "DEM terrain source URL."
+                            },
+                            "exaggeration": {
+                              "description": "Terrain elevation exaggeration factor.",
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "sourceUrl"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "3D terrain config; null disables terrain."
+                    },
                     "basemap": {
                       "type": "object",
                       "properties": {
                         "style": {
                           "type": "string",
-                          "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels)."
+                          "description": "Basemap style ID. Allowed values: positron (light), positronWithLabels (light with labels), dark (dark), darkWithLabels (dark with labels), none (no basemap, plain white background)."
                         },
                         "categories": {
                           "description": "Basemap category overrides. Allowed keys: background, water, green, roads, buildings, aeroway, boundaries, labels. Omitted categories keep their built-in defaults.",
@@ -2601,6 +3178,59 @@
                       ],
                       "additionalProperties": false,
                       "description": "Basemap style and per-category overrides."
+                    },
+                    "legendSurface": {
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "light",
+                        "dark"
+                      ],
+                      "description": "Legend background tone: auto (follow the basemap), light or dark."
+                    },
+                    "legendOpacity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Legend background opacity multiplier (0-1, default 1; 0 = borderless floating text). Text stays fully opaque."
+                    },
+                    "legendLayout": {
+                      "type": "object",
+                      "properties": {
+                        "corner": {
+                          "type": "string",
+                          "enum": [
+                            "tl",
+                            "tr",
+                            "bl",
+                            "br"
+                          ],
+                          "description": "Anchor corner of the map container."
+                        },
+                        "offsetX": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "Horizontal offset in px from the anchor corner, positive inward."
+                        },
+                        "offsetY": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "Vertical offset in px from the anchor corner, positive inward."
+                        },
+                        "width": {
+                          "description": "Explicit legend width in px (160-1200); omitted = auto (max 288).",
+                          "type": "number",
+                          "minimum": 160,
+                          "maximum": 1200
+                        }
+                      },
+                      "required": [
+                        "corner",
+                        "offsetX",
+                        "offsetY"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Legend placement inside the map container. Omitted = bottom-left corner, auto width."
                     },
                     "countryMask": {
                       "description": "Inverted-polygon mask that hides the basemap outside a country. Omitted or null means no country mask.",
@@ -2638,7 +3268,6 @@
                       ]
                     },
                     "customMask": {
-                      "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask.",
                       "anyOf": [
                         {
                           "type": "object",
@@ -2660,7 +3289,8 @@
                         {
                           "type": "null"
                         }
-                      ]
+                      ],
+                      "description": "Custom polygon mask built from arbitrary GeoJSON. Omitted or null means no custom mask."
                     }
                   },
                   "additionalProperties": false,
@@ -3915,7 +4545,7 @@
         ],
         "operationId": "uploadFile",
         "summary": "Upload a file",
-        "description": "Requires scope: files. Multipart upload. Supported extensions: .csv, .geojson, .json, .xlsx, .xls, .txt, .md, .docx, .doc, .pdf, .tif, .tiff. GeoJSON/JSON are added as layers directly; CSV/Excel are converted to GeoJSON layers; TIFF is converted to a COG image layer; text/document files are stored as plain files. Max size: 50MB (configurable via UPLOAD_MAX_SIZE_MB).",
+        "description": "Requires scope: files. Multipart upload. Supported extensions: .csv, .geojson, .json, .xlsx, .xls, .txt, .md, .docx, .doc, .pdf, .tif, .tiff. GeoJSON/JSON are added as layers directly; CSV/Excel are converted to GeoJSON layers; TIFF is converted to a COG image layer; text/document files are stored as plain files. Size limits by tier: free 50MB (UPLOAD_MAX_SIZE_MB), paid 20GB (PAID_UPLOAD_MAX_SIZE_MB).",
         "parameters": [
           {
             "name": "id",
@@ -9557,7 +10187,8 @@
                                 "positron",
                                 "positronWithLabels",
                                 "dark",
-                                "darkWithLabels"
+                                "darkWithLabels",
+                                "none"
                               ],
                               "description": "Basemap style id. Required."
                             }
@@ -10030,7 +10661,7 @@
         ],
         "operationId": "saveReport",
         "summary": "Save an HTML report",
-        "description": "Requires scope: reports. The HTML is stored as a project file (max 2MB).",
+        "description": "Requires scope: reports. The HTML is stored as a project file (max 20MB).",
         "parameters": [
           {
             "name": "id",
@@ -10059,7 +10690,7 @@
                   "html": {
                     "type": "string",
                     "minLength": 1,
-                    "description": "Complete HTML report content. Max size 2MB."
+                    "description": "Complete HTML report content. Max size 20MB."
                   }
                 },
                 "required": [
@@ -11681,13 +12312,13 @@
                       {
                         "type": "string",
                         "format": "date-time",
-                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
                       },
                       {
                         "type": "null"
                       }
                     ],
-                    "description": "ISO 8601 expiry timestamp. Omitted or null means the key never expires."
+                    "description": "ISO 8601 / RFC 3339 expiry timestamp with a timezone offset (Z or +HH:MM, fractional seconds allowed). Omitted or null means the key never expires."
                   },
                   "scopes": {
                     "description": "Capability scopes. Empty array or [\"*\"] grants all access. Allowed values: session, chat, files, layers, map, reports, remote, keys.",
@@ -12672,6 +13303,7 @@
                       "type": "object",
                       "required": [
                         "ai_calls",
+                        "credits",
                         "storage_bytes",
                         "period"
                       ],
@@ -12693,6 +13325,39 @@
                                 "null"
                               ],
                               "description": "Period limit; null means unlimited."
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "credits": {
+                          "type": "object",
+                          "required": [
+                            "balance",
+                            "plan_balance",
+                            "topup_balance",
+                            "allowance",
+                            "used"
+                          ],
+                          "properties": {
+                            "balance": {
+                              "type": "number",
+                              "description": "Total credits remaining (plan + top-up)."
+                            },
+                            "plan_balance": {
+                              "type": "number",
+                              "description": "Remaining monthly plan allowance."
+                            },
+                            "topup_balance": {
+                              "type": "number",
+                              "description": "Purchased credits that never expire."
+                            },
+                            "allowance": {
+                              "type": "number",
+                              "description": "Monthly credit allowance for the effective tier."
+                            },
+                            "used": {
+                              "type": "number",
+                              "description": "Plan credits consumed this period."
                             }
                           },
                           "additionalProperties": false

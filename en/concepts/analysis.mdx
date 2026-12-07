@@ -63,13 +63,17 @@ The catalog ships more than 70 tools, grouped into twelve families. The counts b
   </Step>
 </Steps>
 
+For **Viewshed**, supply an elevation raster projected in metres and an observer point layer. Set **Max viewing distance** to `3000` to check visibility within 3 km of the observers, or leave it blank for the full raster extent.
+
 ## Read the result
 
-Each run produces a result layer, and some tools also produce tables or charts:
+The outputs depend on the tool you run. Open the completed run in chat or the task center to inspect its results.
 
 - **Result layer** — appears in the layer list and on the map, styled with a default legend the tool declares. Open **Layers** to restyle it like any other layer.
 - **Statistics** — numeric summaries (counts, areas, means, coverage) are attached to the run, not only to the map.
 - **Data table** — tabular outputs open in the data table panel and can be exported.
+
+For a vector result with features, choose **View attributes** on the analysis card or in the task details. For example, open a neighborhood summary layer to check the park area recorded for each district. Raster and terrain results are inspected on the map.
 
 ## Statuses and failures
 

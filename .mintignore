@@ -6,6 +6,9 @@
 drafts/
 *.draft.mdx
 
+# Source snapshots for authors. The published API reference uses /openapi.json.
+source/
+
 # Generated handbook artifacts and build tooling
 output/
 scripts/
